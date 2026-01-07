@@ -3,8 +3,12 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#020617">
     <title>Stellar Vanguard: Neon Genesis</title>
+    <link rel="manifest" href="manifest.json">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
     <style>
@@ -15,6 +19,9 @@
             background-color: #020617;
             font-family: 'Rajdhani', sans-serif;
             color: white;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: none;
         }
         .font-orbitron { font-family: 'Orbitron', sans-serif; }
         canvas {
@@ -28,6 +35,8 @@
             box-shadow: 0 0 15px rgba(34, 211, 238, 0.5);
             border: 1px solid rgba(34, 211, 238, 0.3);
         }
+        /* Hide scrollbars */
+        ::-webkit-scrollbar { display: none; }
     </style>
 <script type="importmap">
 {
@@ -42,5 +51,12 @@
 </head>
 <body>
     <div id="root"></div>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
 </body>
 </html>

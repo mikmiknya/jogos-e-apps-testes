@@ -1,0 +1,19 @@
+
+{
+  "name": "Stellar Vanguard: Neon Genesis",
+  "short_name": "Stellar Vanguard",
+  "description": "High-octane neon space shooter.",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3061/3061556.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
